@@ -12,6 +12,12 @@ Install the Kernel Sources and Kernel Development<br>
 sudo apt update && sudo apt install patch build-essential linux-headers-$(uname -r) dkms pkg-config libglvnd-dev
 ```
 
+<b>IMPORTANT:</b>  Each time a system update performs a kernel update the NVIDIA module will NOT automatically 
+	    build into the new kernel.  During reboot the OS will boot to a shell instead of X.
+	    Run <code>sudo apt install linux-headers-$(uname -r)</code> to perform an autoinstall of the NVIDIA
+	    module into the new kernel.
+
+
 Disable Nouveau<br>
 ```bash
 [Recommended] You can add the following parameters to your kernel command line: 
